@@ -1,0 +1,217 @@
+ {
+  "id": "1",
+  "nome": "Rubamazzetto",
+  "altri": "Rubamazzo",
+  "giocatori": "2-4",
+  "mazzo": "40",
+  "regole": "3 carte a testa e 4 in tavola. Con una carta prendi quelle di pari valore (o somma) e le impili scoperte nel tuo mazzetto. Se hai il valore della carta in cima al mazzetto avversario, glielo rubi. Vince chi ha più carte.",
+  "varianti": ""
+ },
+ {
+  "id": "2",
+  "nome": "Pinnacolo",
+  "altri": "Pinella",
+  "giocatori": "2-4",
+  "mazzo": "108",
+  "regole": "13 carte a testa. Si pesca, si calano combinazioni (scale dello stesso seme o tris/poker) e si scarta. Jolly e pinelle (2) sostituiscono altre carte. Vince chi fa più punti; soglie di apertura e chiusura variano: concordatele prima.",
+  "varianti": ""
+ },
+ {
+  "id": "3",
+  "nome": "Burraco",
+  "altri": "",
+  "giocatori": "2-4",
+  "mazzo": "108",
+  "regole": "11 carte a testa e due pozzetti da 11. Si pesca (o si raccolgono gli scarti), si calano scale o gruppi e si scarta. Finite le carte si prende il pozzetto. Burraco = almeno 7 carte. Per chiudere servono pozzetto preso e un burraco.",
+  "varianti": ""
+ },
+ {
+  "id": "4",
+  "nome": "Snorta",
+  "altri": "",
+  "giocatori": "4+",
+  "mazzo": "speciale",
+  "regole": "Ognuno sceglie un animale e il suo verso. Si scoprono carte a turno: se due simboli coincidono, i due giocatori devono fare il verso dell'animale dell'altro. Il più veloce cede le carte; vince chi le finisce.",
+  "varianti": ""
+ },
+ {
+  "id": "5",
+  "nome": "Uomo nero",
+  "altri": "",
+  "giocatori": "2-8",
+  "mazzo": "40 o 52",
+  "regole": "Si toglie una carta per lasciarne una spaiata. Si scartano le coppie, poi a turno si pesca una carta dal vicino. Perde chi resta con la carta spaiata.",
+  "varianti": ""
+ },
+ {
+  "id": "6",
+  "nome": "Tappo 1-2",
+  "altri": "",
+  "giocatori": "",
+  "mazzo": "",
+  "regole": "",
+  "varianti": ""
+ },
+ {
+  "id": "7",
+  "nome": "Scopa",
+  "altri": "",
+  "giocatori": "2-4",
+  "mazzo": "40",
+  "regole": "3 carte a testa, 4 in tavola. Prendi la carta di pari valore o una somma. Svuotare il tavolo vale una scopa. Punti: carte, denari, settebello, primiera, scope. Di solito si arriva a 11.",
+  "varianti": ""
+ },
+ {
+  "id": "8",
+  "nome": "Lupus in fabula",
+  "altri": "Lupus Infabula",
+  "giocatori": "8+",
+  "mazzo": "speciale",
+  "regole": "Un narratore assegna ruoli segreti. Di notte i lupi scelgono una vittima e i ruoli speciali agiscono; di giorno il villaggio discute e vota chi eliminare. Vincono i villici se eliminano i lupi, i lupi se raggiungono in numero gli altri.",
+  "varianti": ""
+ },
+ {
+  "id": "9",
+  "nome": "Uno",
+  "altri": "",
+  "giocatori": "2-10",
+  "mazzo": "speciale",
+  "regole": "7 carte a testa. Gioca una carta con stesso colore, numero o simbolo dello scarto, altrimenti pesca. Con una carta sola grida «Uno!». Vince chi finisce le carte.",
+  "varianti": ""
+ },
+ {
+  "id": "10",
+  "nome": "Blackjack",
+  "altri": "Ventuno",
+  "giocatori": "1-7",
+  "mazzo": "52",
+  "regole": "Avvicinati a 21 più del banco senza superarlo. Figure = 10, asso = 1 o 11. Puoi chiedere carta o stare; il banco di norma tira fino a 16 e sta a 17.",
+  "varianti": ""
+ },
+ {
+  "id": "11",
+  "nome": "Briscola",
+  "altri": "",
+  "giocatori": "2-4",
+  "mazzo": "40",
+  "regole": "3 carte a testa, una scoperta indica il seme di briscola. Non c'è obbligo di rispondere al seme. Punti: asso 11, tre 10, re 4, cavallo 3, fante 2. Si vince con almeno 61.",
+  "varianti": ""
+ },
+ {
+  "id": "12",
+  "nome": "Asso pigliatutto",
+  "altri": "",
+  "giocatori": "2-4",
+  "mazzo": "40",
+  "regole": "Come la scopa, ma l'asso prende tutte le carte in tavola (in genere senza contare come scopa).",
+  "varianti": ""
+ },
+ {
+  "id": "13",
+  "nome": "Sputo",
+  "altri": "Gioco di emilife",
+  "giocatori": "2",
+  "mazzo": "52",
+  "regole": "Si gioca in contemporanea, senza turni: sulle pile centrali si mettono carte di un valore sopra o sotto. Vince chi finisce per primo le carte.",
+  "varianti": ""
+ },
+ {
+  "id": "14",
+  "nome": "123",
+  "altri": "",
+  "giocatori": "2+",
+  "mazzo": "40 o 52",
+  "regole": "Mazzo smezzato da chi è a sinistra e diviso in parti uguali. A turno si scopre una carta al centro. Vincono solo asso, due e tre: chi segue deve giocare 1, 2 o 3 carte. Se esce un'altra carta vincente, l'obbligo passa al successivo; altrimenti chi ha giocato l'ultima vincente prende il mazzetto.",
+  "varianti": ""
+ },
+ {
+  "id": "15",
+  "nome": "Water",
+  "altri": "",
+  "giocatori": "",
+  "mazzo": "",
+  "regole": "",
+  "varianti": ""
+ },
+ {
+  "id": "16",
+  "nome": "Machiavelli",
+  "altri": "",
+  "giocatori": "2-5",
+  "mazzo": "108",
+  "regole": "13 carte a testa. Si calano scale e gruppi di almeno 3 carte e si possono scomporre e ricomporre quelli in tavola, purché alla fine siano tutti validi. Chi non gioca pesca. Vince chi finisce le carte.",
+  "varianti": ""
+ },
+ {
+  "id": "17",
+  "nome": "Famiglia",
+  "altri": "",
+  "giocatori": "3+",
+  "mazzo": "40 o 52",
+  "regole": "Si distribuiscono tutte le carte. Fase 1: chi ne ha meno chiede a chiunque una carta di un valore che possiede; se l'altro ce l'ha la consegna e si continua, altrimenti la parola passa a lui. Le famiglie (quattro carte uguali) si mettono via di nascosto. Chi non ha carte libere esce dalla fase. Fase 2: si chiedono famiglie intere con le stesse regole; inizia il primo o l'ultimo uscito (deciderlo prima). Chi è chiamato per errore prende la parola. Vince chi le raccoglie tutte.",
+  "varianti": ""
+ },
+ {
+  "id": "18",
+  "nome": "Morto",
+  "altri": "",
+  "giocatori": "",
+  "mazzo": "",
+  "regole": "",
+  "varianti": ""
+ },
+ {
+  "id": "19",
+  "nome": "Cinco",
+  "altri": "",
+  "giocatori": "",
+  "mazzo": "",
+  "regole": "",
+  "varianti": ""
+ },
+ {
+  "id": "20",
+  "nome": "Luna nera",
+  "altri": "",
+  "giocatori": "",
+  "mazzo": "",
+  "regole": "",
+  "varianti": ""
+ },
+ {
+  "id": "21",
+  "nome": "Presidente",
+  "altri": "",
+  "giocatori": "4-8",
+  "mazzo": "52",
+  "regole": "Si distribuisce tutto. Si gioca una o più carte uguali; chi segue deve superarle con lo stesso numero di carte o passare. Il primo a finire è presidente, l'ultimo è lo schiavo e al giro dopo gli cede le carte migliori.",
+  "varianti": ""
+ },
+ {
+  "id": "22",
+  "nome": "Wist",
+  "altri": "Whist",
+  "giocatori": "4",
+  "mazzo": "52",
+  "regole": "Due coppie, 13 carte a testa, l'ultima indica la briscola. Obbligo di rispondere al seme. Vince la presa la briscola più alta o la carta più alta del seme d'uscita. Ogni presa oltre la sesta vale 1 punto.",
+  "varianti": ""
+ },
+ {
+  "id": "23",
+  "nome": "Manteca",
+  "altri": "",
+  "giocatori": "",
+  "mazzo": "",
+  "regole": "",
+  "varianti": ""
+ },
+ {
+  "id": "24",
+  "nome": "Bisca",
+  "altri": "",
+  "giocatori": "",
+  "mazzo": "",
+  "regole": "",
+  "varianti": ""
+ }
+]
