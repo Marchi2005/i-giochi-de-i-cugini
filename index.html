@@ -129,7 +129,17 @@
     .suit-red { color: var(--red); }
     .suit-dark { color: #294239; }
     .deck-art { height: 195px; display: grid; place-items: center; position: relative; z-index: 1; margin: 0 -2px; }
-    .deck-art svg { width: 175px; height: 175px; overflow: visible; filter: drop-shadow(0 13px 12px rgba(25,36,29,.15)); }
+    .deck-art svg { width: 190px; height: 190px; overflow: visible; filter: drop-shadow(0 13px 12px rgba(25,36,29,.15)); }
+    .deck-art.deck-french svg { width: 196px; height: 196px; }
+    .deck-art.deck-italian svg { width: 196px; height: 196px; }
+    .card-front.deck-french { background: linear-gradient(145deg,#f8f2e7,#e9e1d1); }
+    .card-front.deck-italian { background: linear-gradient(145deg,#f5eddc,#e8d9bc); }
+    .deck-label.deck-french { color:#354d64; background:rgba(50,76,101,.08); border-color:rgba(50,76,101,.18); }
+    .deck-label.deck-italian { color:#72532e; background:rgba(143,99,46,.09); border-color:rgba(143,99,46,.2); }
+    .deck-type-field select { display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;color:var(--paper);background:#243a34;font-size:13px; }
+    .deck-type-field select:focus { border-color:rgba(215,184,117,.65); }
+    .deck-type-field option { color:var(--paper);background:#243a34; }
+    .deck-help { margin:-5px 0 14px;color:#91a096;font-size:10px;line-height:1.55; }
     .front-title { position: relative; z-index: 1; text-align: center; padding: 0 7px 7px; }
     .front-title h3 { margin: 0 auto 10px; max-width: 220px; color: var(--ink); font: 700 clamp(24px, 2.2vw, 30px)/1.08 'Playfair Display', serif; letter-spacing: -.7px; overflow-wrap: anywhere; }
     .deck-label { display: inline-flex; align-items: center; gap: 6px; color: #67746a; background: rgba(28,45,41,.055); border: 1px solid rgba(28,45,41,.09); padding: 5px 10px; border-radius: 100px; font: 9px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .9px; }
@@ -305,6 +315,8 @@
     function categoriaMazzo(mazzo) {
       const value = normalizza(mazzo);
       if (!value) return 'Da definire';
+      const explicit = String(mazzo || '').trim();
+      if (['Francesi','Napoletane','Piacentine','Siciliane','Spagnole','Bergamasche','Bresciane','Trevisane','Piemontesi','Romagnole'].includes(explicit)) return explicit;
       if (value.includes('napoletan')) return 'Napoletane';
       if (value.includes('piacentin')) return 'Piacentine';
       if (value.includes('sicilian')) return 'Siciliane';
@@ -318,10 +330,27 @@
       return 'Altri mazzi';
     }
 
+    function categoriaGioco(game) {
+      const scelta = String(game?.tipoMazzo || '');
+      return scelta === 'Francesi' || scelta === 'Napoletane' ? scelta : categoriaMazzo(game?.mazzo);
+    }
+
     function deckIcon(category, index = 0) {
+      const red = '#a6403d';
+      if (category === 'Francesi') return `<svg viewBox="0 0 210 210" role="img" aria-label="Mazzo francese illustrato: carte da poker e quattro semi">
+        
+        <g transform="translate(25 28) rotate(-12 60 75)"><rect x="8" y="7" width="112" height="158" rx="12" fill="#d5c7ad"/><rect x="13" y="12" width="102" height="148" rx="9" fill="#1d374d"/><rect x="19" y="18" width="90" height="136" rx="6" fill="#29475d" stroke="#e8d9ba" stroke-opacity=".75"/><path d="M64 39 85 61 64 83 43 61Z M64 81 85 103 64 125 43 103Z" fill="none" stroke="#e8d9ba" stroke-width="2"/><circle cx="64" cy="82" r="8" fill="#b84d48"/></g>
+        <g transform="translate(89 32) rotate(10 47 70)"><rect x="3" y="3" width="91" height="139" rx="10" fill="#fffdf5" stroke="#d5c9b4" stroke-width="2"/><rect x="10" y="10" width="77" height="125" rx="6" fill="none" stroke="#cfc3ae"/><text x="19" y="34" fill="#263f55" font-family="Georgia" font-size="20" font-weight="bold">A</text><text x="19" y="54" fill="#263f55" font-family="Georgia" font-size="17">♠</text><text x="49" y="94" text-anchor="middle" fill="#a6403d" font-family="Georgia" font-size="58">♥</text><text x="79" y="126" text-anchor="end" fill="#a6403d" font-family="Georgia" font-size="18" transform="rotate(180 79 126)">A ♥</text><path d="M27 27h36" stroke="#d4c7b1"/></g>
+        <circle cx="36" cy="174" r="13" fill="#fffdf5" stroke="#d5c9b4"/><text x="36" y="180" text-anchor="middle" fill="#263f55" font-family="Georgia" font-size="18">♣</text><circle cx="169" cy="167" r="13" fill="#fffdf5" stroke="#d5c9b4"/><text x="169" y="173" text-anchor="middle" fill="#a6403d" font-family="Georgia" font-size="18">♦</text>
+      </svg>`;
+      if (category === 'Napoletane') return `<svg viewBox="0 0 210 210" role="img" aria-label="Mazzo napoletano illustrato: carte regionali e quattro semi italiani">
+        
+        <g transform="translate(25 28) rotate(-12 60 75)"><rect x="8" y="7" width="112" height="158" rx="12" fill="#ccb995"/><rect x="13" y="12" width="102" height="148" rx="9" fill="#713532"/><rect x="19" y="18" width="90" height="136" rx="6" fill="#91413b" stroke="#f2d9a8" stroke-width="2"/><path d="M27 27h74v118H27Z" fill="none" stroke="#f2d9a8" stroke-width="1.5"/><path d="M27 43h74M27 129h74" stroke="#f2d9a8" stroke-width="2"/><text x="64" y="89" text-anchor="middle" fill="#f4dfb7" font-family="Georgia" font-size="39">✦</text><text x="64" y="115" text-anchor="middle" fill="#f4dfb7" font-family="Georgia" font-size="17">NAPOLI</text></g>
+        <g transform="translate(89 32) rotate(10 47 70)"><rect x="3" y="3" width="91" height="139" rx="10" fill="#fff9e9" stroke="#cbb995" stroke-width="2"/><rect x="10" y="10" width="77" height="125" rx="6" fill="none" stroke="#cbb995"/><text x="19" y="34" fill="#754b2d" font-family="Georgia" font-size="20" font-weight="bold">7</text><text x="19" y="54" fill="#754b2d" font-family="Georgia" font-size="17">♣</text><path d="M49 58c-12 8-20 21-16 35 4 14 27 18 35 4 6-10 1-24-19-39Z" fill="#d7b36e" stroke="#754b2d" stroke-width="2"/><path d="M33 95h34M36 101h28" stroke="#754b2d" stroke-width="2" stroke-linecap="round"/><text x="79" y="126" text-anchor="end" fill="#a6403d" font-family="Georgia" font-size="18" transform="rotate(180 79 126)">7 ♦</text></g>
+        <circle cx="36" cy="174" r="13" fill="#fff9e9" stroke="#cbb995"/><text x="36" y="180" text-anchor="middle" fill="#754b2d" font-family="Georgia" font-size="18">♣</text><circle cx="169" cy="167" r="13" fill="#fff9e9" stroke="#cbb995"/><text x="169" y="173" text-anchor="middle" fill="#a6403d" font-family="Georgia" font-size="18">♦</text>
+      </svg>`;
       const palettes = {
-        'Napoletane': ['#b84d48', '#274b40'], 'Piacentine': ['#b88742', '#304d43'],
-        'Siciliane': ['#b84d48', '#304d43'], 'Francesi': ['#263e53', '#b84d48'],
+        'Piacentine': ['#b88742', '#304d43'], 'Siciliane': ['#b84d48', '#304d43'],
         'Spagnole': ['#b88742', '#a44843'], 'Bergamasche': ['#315447', '#b84d48'],
         'Bresciane': ['#315447', '#b88742'], 'Trevisane': ['#a44843', '#304d43'],
         'Piemontesi': ['#263e53', '#b88742'], 'Romagnole': ['#315447', '#b84d48'],
@@ -329,7 +358,7 @@
       };
       const [a, b] = palettes[category] || palettes['Altri mazzi'];
       const suit = semi[index % semi.length];
-      const suitColor = index % 2 ? '#b84d48' : '#29483d';
+      const suitColor = index % 2 ? red : '#29483d';
       return `<svg viewBox="0 0 190 190" role="img" aria-label="Icona del mazzo di carte">
         <g transform="translate(28 17) rotate(-13 66 78)"><rect x="9" y="7" width="104" height="150" rx="9" fill="#d9cfba"/><rect x="13" y="11" width="96" height="142" rx="7" fill="${b}"/><rect x="20" y="18" width="82" height="128" rx="4" fill="none" stroke="#e9dfca" stroke-opacity=".66" stroke-width="1.3"/><path d="M25 25 97 139M97 25 25 139" stroke="#e9dfca" stroke-opacity=".22" stroke-width="1.5"/><path d="M61 39c-9 10-19 18-19 29a19 19 0 0 0 38 0c0-11-10-19-19-29Z" fill="${a}" stroke="#e9dfca" stroke-opacity=".8" stroke-width="1.5"/><text x="61" y="112" text-anchor="middle" fill="#f2ead8" font-family="Georgia" font-size="29">${suit}</text></g>
         <g transform="translate(82 37) rotate(12 45 67)"><rect x="2" y="2" width="89" height="133" rx="8" fill="#fffaf0" stroke="#d7cdbb" stroke-width="1.2"/><rect x="8" y="8" width="77" height="121" rx="5" fill="none" stroke="#d9d0bf" stroke-width="1"/><text x="17" y="32" fill="${suitColor}" font-family="Georgia" font-size="18">A</text><text x="46" y="87" text-anchor="middle" fill="${suitColor}" font-family="Georgia" font-size="49">${suit}</text><text x="75" y="119" text-anchor="end" fill="${suitColor}" font-family="Georgia" font-size="18" transform="rotate(180 75 119)">A</text><path d="M22 44h48M22 51h48M22 58h28" stroke="#b6ad9b" stroke-width="1" stroke-linecap="round" opacity=".55"/></g>
@@ -341,18 +370,19 @@
     }
 
     function cardTemplate(g, index) {
-      const categoria = categoriaMazzo(g.mazzo);
-      const mazzo = g.mazzo || 'Mazzo da definire';
+      const categoria = categoriaGioco(g);
+      const mazzo = g.mazzo || categoria;
       const giocatori = g.giocatori || 'Da definire';
       const id = esc(g.id);
       const alias = g.altri || 'Nessun altro nome inserito';
       const varianti = g.varianti || 'Nessuna variante regionale inserita.';
+      const deckClass = categoria === 'Francesi' ? 'deck-french' : categoria === 'Napoletane' ? 'deck-italian' : '';
       return `<article class="game-card" data-id="${id}">
         <div class="card-inner">
-          <button class="card-face card-front" type="button" data-act="flip" data-id="${id}" aria-label="Gira la carta: ${esc(g.nome || 'Gioco senza nome')}" aria-pressed="false">
+          <button class="card-face card-front ${deckClass}" type="button" data-act="flip" data-id="${id}" aria-label="Gira la carta: ${esc(g.nome || 'Gioco senza nome')}" aria-pressed="false">
             <div class="front-top"><span class="serial">COLLEZIONE · ${(index + 1).toString().padStart(2, '0')}</span><span class="suit-pair"><i class="suit-dark" aria-hidden="true">♠</i><i class="suit-red" aria-hidden="true">♥</i></span></div>
-            <div class="deck-art">${deckIcon(categoria, index)}</div>
-            <div class="front-title"><h3>${esc(g.nome || 'Gioco senza nome')}</h3><span class="deck-label">${esc(categoria)}</span></div>
+            <div class="deck-art ${deckClass}">${deckIcon(categoria, index)}</div>
+            <div class="front-title"><h3>${esc(g.nome || 'Gioco senza nome')}</h3><span class="deck-label ${deckClass}">${esc(categoria)}</span></div>
             <div class="front-bottom"><span class="player-count">${esc(giocatori)} giocatori</span><span class="flip-hint">GIRA LA CARTA <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 21v-5h-5"/></svg></span><span class="ornament" aria-hidden="true">${semi[index % 4]}</span></div>
           </button>
           <div class="card-face card-back">
@@ -377,12 +407,12 @@
 
     function aggiornaStatistiche() {
       $('#stat-giochi').textContent = giochi.length;
-      const mazzi = new Set(giochi.map(g => categoriaMazzo(g.mazzo)).filter(c => c !== 'Da definire'));
+      const mazzi = new Set(giochi.map(g => categoriaGioco(g)).filter(c => c !== 'Da definire'));
       $('#stat-mazzi').textContent = mazzi.size;
     }
 
     function aggiornaFiltri() {
-      const categorie = [...new Set(giochi.map(g => categoriaMazzo(g.mazzo)))].sort((a,b) => a.localeCompare(b, 'it'));
+      const categorie = [...new Set(giochi.map(g => categoriaGioco(g)))].sort((a,b) => a.localeCompare(b, 'it'));
       const items = ['Tutti', ...categorie];
       $('#filtri').innerHTML = items.map(c => `<button class="filter-chip ${filtroAttivo === c ? 'active' : ''}" type="button" data-filter="${esc(c)}" aria-pressed="${filtroAttivo === c}">${c === 'Tutti' ? 'Tutti i giochi' : esc(c)}</button>`).join('');
     }
@@ -390,8 +420,8 @@
     function mostra() {
       const q = normalizza($('#cerca').value.trim());
       const filtrati = giochi.filter(g => {
-        const testo = normalizza([g.nome, g.altri, g.varianti, g.mazzo, g.giocatori, g.regole].join(' '));
-        return (!q || testo.includes(q)) && (filtroAttivo === 'Tutti' || categoriaMazzo(g.mazzo) === filtroAttivo);
+        const testo = normalizza([g.nome, g.altri, g.varianti, g.mazzo, g.tipoMazzo, g.giocatori, g.regole].join(' '));
+        return (!q || testo.includes(q)) && (filtroAttivo === 'Tutti' || categoriaGioco(g) === filtroAttivo);
       });
       $('#risultati').textContent = `${filtrati.length} ${filtrati.length === 1 ? 'gioco' : 'giochi'}`;
       if (!filtrati.length) {
@@ -439,8 +469,8 @@
     function apriRandom() {
       const q = normalizza($('#cerca').value.trim());
       const candidati = giochi.filter(g => {
-        const testo = normalizza([g.nome, g.altri, g.varianti, g.mazzo, g.giocatori, g.regole].join(' '));
-        return (!q || testo.includes(q)) && (filtroAttivo === 'Tutti' || categoriaMazzo(g.mazzo) === filtroAttivo);
+        const testo = normalizza([g.nome, g.altri, g.varianti, g.mazzo, g.tipoMazzo, g.giocatori, g.regole].join(' '));
+        return (!q || testo.includes(q)) && (filtroAttivo === 'Tutti' || categoriaGioco(g) === filtroAttivo);
       });
       if (!candidati.length) return;
       const scelto = candidati[Math.floor(Math.random() * candidati.length)];
@@ -461,13 +491,19 @@
     function modulo(game = {}) {
       const labels = {
         nome: 'Nome del gioco', altri: 'Altri nomi', giocatori: 'Numero di giocatori',
-        mazzo: 'Carte da utilizzare', regole: 'Regole', varianti: 'Varianti regionali'
+        mazzo: 'Dettaglio del mazzo', regole: 'Regole', varianti: 'Varianti regionali'
       };
       const textareas = new Set(['regole', 'varianti']);
       $('#d').innerHTML = `<div class="dialog-head"><div><div class="eyebrow">Archivio di famiglia</div><h2 id="dialog-title">${game.id ? 'Modifica gioco' : 'Aggiungi un gioco'}</h2></div><button class="dialog-close" type="button" data-act="chiudi" aria-label="Chiudi">×</button></div>
         <div class="dialog-body"><p class="notice">Compila le informazioni: appariranno sul retro della carta, insieme al mazzo da utilizzare e alle varianti.</p>
-        <form id="game-form">${Object.entries(labels).map(([key, label]) => `<label class="field"><span>${label}</span>${textareas.has(key) ? `<textarea name="${key}" rows="${key === 'regole' ? 5 : 3}" placeholder="${key === 'regole' ? 'Descrivi lo svolgimento della partita…' : 'Una variante per riga…'}">${esc(game[key] || '')}</textarea>` : `<input name="${key}" value="${esc(game[key] || '')}" ${key === 'nome' ? 'required' : ''} placeholder="${key === 'mazzo' ? 'Es. mazzo napoletano da 40 carte' : ''}">`}</label>`).join('')}
+        <form id="game-form">
+        <label class="field deck-type-field"><span>Tipo di carte</span><select name="tipoMazzo" required><option value="Francesi">Francesi · poker, ramino, scala 40</option><option value="Napoletane">Napoletane · briscola, scopa, tressette</option><option value="Altro">Altro mazzo regionale</option></select></label>
+        <p class="deck-help">La scelta aggiorna subito l'illustrazione della carta. Per i mazzi regionali puoi specificare il nome qui sotto.</p>
+        ${Object.entries(labels).map(([key, label]) => `<label class="field"><span>${label}</span>${textareas.has(key) ? `<textarea name="${key}" rows="${key === 'regole' ? 5 : 3}" placeholder="${key === 'regole' ? 'Descrivi lo svolgimento della partita…' : 'Una variante per riga…'}">${esc(game[key] || '')}</textarea>` : `<input name="${key}" value="${esc(game[key] || '')}" ${key === 'nome' ? 'required' : ''} placeholder="${key === 'mazzo' ? 'Facoltativo: 40 carte, jolly inclusi, carte regionali…' : ''}">`}</label>`).join('')}
         <div class="form-actions"><button class="button" type="button" data-act="chiudi">Annulla</button><button class="button button-primary" type="submit">Salva gioco</button></div></form></div>`;
+      const typeSelect = $('#game-form [name=tipoMazzo]');
+      const inferred = game.tipoMazzo || categoriaMazzo(game.mazzo);
+      typeSelect.value = ['Francesi','Napoletane'].includes(inferred) ? inferred : 'Altro';
       $('#game-form').onsubmit = (event) => {
         event.preventDefault();
         const values = Object.fromEntries(new FormData(event.currentTarget));
@@ -490,7 +526,7 @@
         } else if (index < 0) {
           throw new Error('gioco non trovato');
         } else if (metodo === 'PUT') {
-          data[index] = { id, ...dati };
+          data[index] = { ...data[index], ...dati, id: data[index].id };
         } else if (metodo === 'DELETE') {
           data.splice(index, 1);
         }
