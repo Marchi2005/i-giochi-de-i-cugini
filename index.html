@@ -1,0 +1,54 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I giochi de i cugini</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--panno:#14543f;--carta:#fffdf6;--inchiostro:#1c1b22;--rosso:#c3273a;--oro:#e8b84a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#1d6d52,var(--panno) 70%) fixed;color:var(--carta);font:16px/1.6 Figtree,sans-serif;padding:24px 16px}
+main{max-width:960px;margin:auto}h1,h2{font-family:'Abril Fatface',serif;font-weight:400;margin:0}h1{font-size:clamp(2.2rem,8vw,3.6rem)}
+input,textarea,button{font:inherit;border-radius:8px;border:1px solid #0003;padding:10px 14px}input,textarea{width:100%;background:var(--carta);color:var(--inchiostro)}
+button{background:var(--oro);color:var(--inchiostro);font-weight:600;cursor:pointer}
+.barra{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.barra input{flex:1;min-width:200px}
+#griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.c{aspect-ratio:5/7;background:var(--carta);color:var(--inchiostro);display:flex;flex-direction:column;justify-content:space-between;padding:10px;border-radius:12px;box-shadow:0 4px 0 #0004;transition:transform .15s;text-align:left}
+.c:hover,.c:focus-visible{transform:translateY(-6px) rotate(-2deg)}.c b{font:1.35rem/1.2 'Abril Fatface',serif;text-align:center;overflow-wrap:anywhere}.c span{font-size:1.5rem;line-height:1}.c span:last-child{align-self:flex-end;rotate:180deg}.r{color:var(--rosso)}
+dialog{width:min(620px,94vw);border:6px double var(--rosso);border-radius:16px;background:var(--carta);color:var(--inchiostro);padding:20px}dialog::backdrop{background:#000a}
+dialog p{white-space:pre-line}dialog label{display:block;margin-bottom:8px}
+</style></head><body><main>
+<h1>I giochi de i cugini</h1><p>Scegli una carta e scopri come si gioca.</p>
+<div class="barra"><input id="cerca" type="search" placeholder="Cerca per nome o nome regionale" aria-label="Cerca"><button id="caso">Pesca a caso</button><button id="gestisci">Gestisci</button><button id="nuovo" hidden>Aggiungi gioco</button></div>
+<div id="griglia"></div></main><dialog id="d"></dialog>
+<script>
+const $=s=>document.querySelector(s),semi=['♠','♥','♣','♦'];let giochi=[],pw='';
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function carica(){try{giochi=await(await fetch('giochi.json?'+Date.now(),{cache:'no-store'})).json();mostra()}catch{$('#griglia').textContent='Impossibile caricare i giochi: ricarica la pagina.'}}
+function mostra(){const q=$('#cerca').value.toLowerCase();
+ $('#griglia').innerHTML=giochi.filter(g=>(g.nome+' '+g.altri+' '+g.varianti).toLowerCase().includes(q)).map((g,i)=>{const s=`<span class="${i%2?'r':''}">${semi[i%4]}</span>`;return `<button class="c" data-id="${g.id}">${s}<b>${esc(g.nome)}</b>${s}</button>`}).join('')||'Nessun gioco trovato.'}
+function apri(g){$('#d').innerHTML=`<h2>${esc(g.nome)}</h2><p>Giocatori: ${esc(g.giocatori)||'da inserire'}<br>Carte: ${esc(g.mazzo)||'da inserire'}<br>Altri nomi: ${esc(g.altri)||'nessuno inserito'}</p><h3>Regole</h3><p>${esc(g.regole)||'Regole ancora da scrivere.'}</p><h3>Varianti regionali</h3><p>${esc(g.varianti)||'Nessuna variante inserita.'}</p><button data-a="chiudi">Chiudi</button> ${pw?`<button data-a="mod" data-id="${g.id}">Modifica</button> <button data-a="del" data-id="${g.id}">Elimina</button>`:''}`;$('#d').showModal()}
+function modulo(g={}){const L={nome:'Nome',altri:'Altri nomi',giocatori:'Giocatori',mazzo:'Carte',regole:'Regole',varianti:'Varianti regionali (una per riga, es. Lombardia: nome e differenze)'};
+ $('#d').innerHTML=`<form><h2>${g.id?'Modifica gioco':'Nuovo gioco'}</h2>${Object.entries(L).map(([k,l])=>`<label>${l}${k==='regole'||k==='varianti'?`<textarea name="${k}" rows="5">${esc(g[k])}</textarea>`:`<input name="${k}" value="${esc(g[k])}" ${k==='nome'?'required':''}>`}</label>`).join('')}<button>Salva</button> <button type="button" data-a="chiudi">Annulla</button></form>`;
+ $('#d form').onsubmit=e=>{e.preventDefault();scrivi(g.id?'PUT':'POST',g.id,Object.fromEntries(new FormData(e.target)))};if(!$('#d').open)$('#d').showModal()}
+const owner=location.hostname.split('.')[0],repo=location.pathname.split('/')[1],
+ API=`https://api.github.com/repos/${owner}/${repo&&!repo.endsWith('.html')?repo:location.hostname}/contents/giochi.json`;
+const b64=t=>btoa(Array.from(new TextEncoder().encode(t),b=>String.fromCharCode(b)).join(''));
+const testo=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function scrivi(metodo,id,dati){
+ try{
+  const headers={Authorization:'Bearer '+pw,Accept:'application/vnd.github+json'};
+  const r=await fetch(API,{headers,cache:'no-store'});if(!r.ok)throw r.status;
+  const f=await r.json(),d=JSON.parse(testo(f.content)),i=d.findIndex(g=>g.id===id);
+  if(metodo==='POST')d.push({id:crypto.randomUUID(),...dati});
+  else if(i<0)throw 'gioco non trovato';
+  else if(metodo==='PUT')d[i]={id,...dati};
+  else d.splice(i,1);
+  const w=await fetch(API,{method:'PUT',headers,body:JSON.stringify({message:'Aggiorna giochi',sha:f.sha,content:b64(JSON.stringify(d,null,1))})});
+  if(!w.ok)throw w.status;
+  giochi=d;mostra();$('#d').close();alert('Salvato. Il sito pubblico si aggiorna tra qualche minuto.');
+ }catch(e){alert('Salvataggio non riuscito ('+e+'). Controlla token, permessi e connessione.')}
+}
+$('#cerca').oninput=mostra;
+$('#griglia').onclick=e=>{const c=e.target.closest('.c');if(c)apri(giochi.find(g=>g.id===c.dataset.id))};
+$('#caso').onclick=()=>giochi.length&&apri(giochi[Math.random()*giochi.length|0]);
+$('#gestisci').onclick=()=>{pw=prompt('Token GitHub')||'';$('#nuovo').hidden=!pw};
+$('#nuovo').onclick=()=>modulo();
+$('#d').onclick=e=>{const{a,id}=e.target.dataset,g=giochi.find(x=>x.id===id);if(a==='chiudi')$('#d').close();if(a==='mod')modulo(g);if(a==='del'&&confirm('Eliminare '+g.nome+'?'))scrivi('DELETE',id)};
+carica();
+</script></body></html>
